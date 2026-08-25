@@ -74,4 +74,4 @@ streamlit run main.py
 ## Author
 
 **Muhammad Zain Tariq**
-Machine Learning / AI Portfolio Project
+Machine Learning / AI / datascience Project
