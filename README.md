@@ -2,74 +2,76 @@
 
 **Global Islamic Pilgrimage Analytics & Predictive Intelligence Platform**
 
-Professional Streamlit application for exploring historical Islamic pilgrimage data (2000–2026) and predicting **Economic Impact (USD)** with an optimized Gradient Boosting model.
+PilgrimAI is a Streamlit-based machine learning application for analyzing historical Islamic pilgrimage data (2000–2026) and predicting **economic impact in USD** using an optimized Gradient Boosting model.
 
 ## Features
 
-- **Home Dashboard** — KPIs, temporal trends, pilgrimage type mix, top countries
-- **Exploratory Analysis** — Interactive filters, trends, geography, demographics, correlation matrix, data export
-- **Predict Impact** — Live inference form with engineered temporal features and historical context
-- **Model Insights** — Hold-out metrics (R² 0.8173), hyperparameters, feature importance, model comparison
-- **About** — Methodology, dataset summary, run instructions
+* 📊 **Dashboard** — Key statistics, trends, pilgrimage types, and country analysis
+* 🔎 **Exploratory Analysis** — Interactive filtering, demographics, correlations, and data export
+* 🤖 **Impact Prediction** — Predict economic impact using historical and temporal features
+* 📈 **Model Insights** — Performance metrics, feature importance, and model details
+* ℹ️ **About** — Dataset, methodology, and project information
 
 ## Project Structure
 
-```
+```text
 PilgrimAI/
 ├── main.py
 ├── requirements.txt
 ├── README.md
-├── .streamlit/config.toml
+├── .streamlit/
+│   └── config.toml
 └── assets/
-    ├── dataset/Islamic_Pilgrimage_2000_2026_Dataset.csv
+    ├── dataset/
+    │   └── Islamic_Pilgrimage_2000_2026_Dataset.csv
     ├── model/
-    │   ├── PilgrimAI_Final_Model.pkl   # Full Pipeline (preprocessor + GB)
+    │   ├── PilgrimAI_Final_Model.pkl
     │   ├── PilgrimAI_Encoder.pkl
     │   └── PilgrimAI_Scaler.pkl
-    ├── notebook/pilgrimai-muhammadzaintariq.ipynb
+    ├── notebook/
+    │   └── pilgrimai-muhammadzaintariq.ipynb
     └── srs/
 ```
 
-## Quick Start (PyCharm / Terminal)
+## Machine Learning Model
+
+| Metric           |                      Result |
+| ---------------- | --------------------------: |
+| Algorithm        | Gradient Boosting Regressor |
+| Test R²          |                  **0.8173** |
+| Test MAE         |                 **$439.9M** |
+| Test RMSE        |                 **$636.5M** |
+| Train/Test Split |                       80/20 |
+| Random State     |                          42 |
+
+**Preprocessing:** StandardScaler + OneHotEncoder
+
+**Feature Engineering:**
+
+* `Year_Index = Year - 2000`
+* `Year_Squared = Year_Index²`
+
+## Dataset
+
+The dataset covers Islamic pilgrimage data from **2000–2026** and is synthetically generated for educational and research purposes.
+
+## Installation & Usage
 
 ```bash
-# Create virtual environment
+git clone <your-repository-url>
+cd PilgrimAI
+
 python -m venv venv
-
-# Activate
-# Windows:
 venv\Scripts\activate
-# macOS / Linux:
-source venv/bin/activate
 
-# Install dependencies (scikit-learn version must match training)
 pip install -r requirements.txt
 
-# Run
 streamlit run main.py
 ```
 
-App opens at `http://localhost:8501`.
-
-## Model Summary
-
-| Item | Value |
-|------|-------|
-| Algorithm | GradientBoostingRegressor (optimized) |
-| Preprocessing | StandardScaler + OneHotEncoder (ColumnTransformer) |
-| Test R² | **0.8173** |
-| Test MAE | ~$439.9 M |
-| Test RMSE | ~$636.5 M |
-| Train/Test | 80/20, `random_state=42` |
-
-Engineered features: `Year_Index = Year - 2000`, `Year_Squared = Year_Index²`.
-
-## Important
-
-- Install **scikit-learn==1.6.1** (same version used when the model was serialized).
-- Dataset is synthetically generated for educational / research use (CC0).
-- Metrics are honest hold-out results; no artificial leakage or metric manipulation.
+> **Note:** The project requires `scikit-learn==1.6.1` to maintain compatibility with the serialized model.
 
 ## Author
 
-Portfolio / CV Machine Learning project — PilgrimAI.
+**Muhammad Zain Tariq**
+Machine Learning / AI Portfolio Project
