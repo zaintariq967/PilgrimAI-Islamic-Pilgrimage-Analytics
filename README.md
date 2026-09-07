@@ -58,7 +58,7 @@ The dataset covers Islamic pilgrimage data from **2000–2026** and is synthetic
 ## Installation & Usage
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/zaintariq967/PilgrimAI-Islamic-Pilgrimage-Analytics
 cd PilgrimAI
 
 python -m venv venv
